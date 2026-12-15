@@ -39,7 +39,7 @@ export function HeroSection() {
           opacity: 1,
           y: 0,
           duration: 0.7,
-          stagger: 0.09,
+          stagger: 0.08,
           delay: 0.12,
           ease: "power3.out",
         }
@@ -57,36 +57,37 @@ export function HeroSection() {
       <Hero3DGrid onIntroSettled={handleSettled} />
 
       {/* Left 50% spacer */}
-      <div className="h-[48dvh] min-h-[360px] w-full lg:h-auto lg:min-h-[100dvh]" />
+      <div className="h-[46dvh] min-h-[340px] w-full lg:h-auto lg:min-h-[100dvh]" />
 
-      {/* Right 50%: Editorial typography & CTA (clips 50/50 seam once settled) */}
+      {/* Right 50%: Swiss-editorial layout in Helvetica Now Display */}
       <div
-        className={`hero-right-panel relative z-10 flex flex-col justify-center bg-white px-7 py-14 sm:px-14 lg:px-16 xl:px-20 ${
+        className={`hero-right-panel relative z-10 flex flex-col justify-between bg-white px-7 pt-24 pb-6 sm:px-12 lg:px-14 lg:pt-28 lg:pb-8 ${
           settled ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <div className="mx-auto w-full max-w-xl">
-          <h1 className="hero-stagger text-5xl leading-[0.98] font-semibold tracking-[-0.035em] text-[#171717] sm:text-6xl xl:text-[4.5rem]">
-            Stop using
-            <br />
-            Excel. Migrate
-            <br />
-            to <span className="text-[#f4770b]">Thunder</span>
+        {/* Top Swiss metadata row */}
+        <div className="hero-stagger grid grid-cols-2 gap-6 text-xs leading-snug font-medium tracking-[-0.01em] text-[#171717] sm:text-sm">
+          <div>
+            <div>Stop using Excel</div>
+            <div className="text-[#52504c]">Migrate to Thunder</div>
+          </div>
+          <div>
+            <div>+ New-Age Creator OS</div>
+            <div className="text-[#52504c]">Built for Indian Agencies</div>
+          </div>
+        </div>
+
+        {/* Center editorial statement + CTAs */}
+        <div className="my-auto py-8">
+          <div className="hero-stagger mb-3 font-mono text-xs text-[#52504c]">
+            (01)
+          </div>
+          <h1 className="hero-stagger max-w-lg text-3xl leading-[1.04] font-medium tracking-[-0.03em] text-[#171717] sm:text-4xl xl:text-[2.85rem]">
+            Run Every Creator Deal, Pipeline &amp; Team Handoff with{" "}
+            <span className="text-[#f4770b]">Unmatched Precision.</span>
           </h1>
 
-          {/* Asymmetric two-step editorial copy matching reference */}
-          <div className="hero-stagger mt-7 space-y-5 text-sm leading-relaxed text-[#52504c] sm:text-[15px]">
-            <p className="max-w-xs">
-              Built for modern influencer agencies. Add any creator, run your
-              pipeline, and collaborate with teammates.
-            </p>
-            <p className="ml-auto max-w-xs text-[#171717]/80">
-              Keep historical data one click away. Work in the new age. Skip
-              the messy spreadsheets.
-            </p>
-          </div>
-
-          <div className="hero-stagger mt-9 flex flex-wrap items-center gap-4">
+          <div className="hero-stagger mt-7 flex flex-wrap items-center gap-3">
             <motion.a
               href="#migrate"
               onClick={(e) => {
@@ -95,7 +96,7 @@ export function HeroSection() {
               }}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#171717] px-6 py-3.5 text-sm font-medium text-[#e8ded4] shadow-[0_10px_24px_rgba(23,23,23,0.18)] transition-colors hover:bg-[#f4770b] hover:text-[#171717]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#171717] px-5 py-3 text-xs font-medium text-white transition-colors hover:bg-[#f4770b] hover:text-[#171717] sm:text-sm"
             >
               Migrate to Thunder
               <ArrowRight className="h-4 w-4" />
@@ -109,10 +110,17 @@ export function HeroSection() {
               }}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="glass-card rounded-full px-6 py-3.5 text-sm font-medium text-[#171717] transition-colors hover:border-[#f4770b]"
+              className="rounded-full border border-[#171717]/15 bg-white px-5 py-3 text-xs font-medium text-[#171717] transition-colors hover:border-[#f4770b] sm:text-sm"
             >
               Explore the flow
             </motion.a>
+          </div>
+        </div>
+
+        {/* Bottom giant Helvetica Now Display wordmark */}
+        <div className="hero-stagger overflow-hidden">
+          <div className="text-[clamp(3.6rem,8.4vw,7.5rem)] leading-[0.82] font-bold tracking-[-0.055em] text-[#171717] select-none">
+            THUNDER
           </div>
         </div>
       </div>
