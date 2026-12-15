@@ -21,16 +21,29 @@ export function HeroSection() {
     () => {
       if (!settled) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(".hero-right-panel", { opacity: 1, x: 0 });
+        gsap.set(".hero-stagger", { opacity: 1, y: 0 });
         return;
       }
 
-      gsap.from(".hero-stagger", {
-        opacity: 0,
-        y: 22,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: "back.out(1.2)",
-      });
+      gsap.fromTo(
+        ".hero-right-panel",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }
+      );
+
+      gsap.fromTo(
+        ".hero-stagger",
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          stagger: 0.09,
+          delay: 0.12,
+          ease: "power3.out",
+        }
+      );
     },
     { scope: scopeRef, dependencies: [settled] }
   );
@@ -48,15 +61,11 @@ export function HeroSection() {
 
       {/* Right 50%: Editorial typography & CTA (clips 50/50 seam once settled) */}
       <div
-        className={`relative z-10 flex flex-col justify-center px-7 py-14 transition-colors duration-300 sm:px-14 lg:px-16 xl:px-20 ${
-          settled ? "bg-white" : "bg-transparent"
+        className={`hero-right-panel relative z-10 flex flex-col justify-center bg-white px-7 py-14 sm:px-14 lg:px-16 xl:px-20 ${
+          settled ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <div
-          className={`mx-auto w-full max-w-xl transition-opacity duration-200 ${
-            settled ? "opacity-100" : "pointer-events-none opacity-0"
-          }`}
-        >
+        <div className="mx-auto w-full max-w-xl">
           <h1 className="hero-stagger text-5xl leading-[0.98] font-semibold tracking-[-0.035em] text-[#171717] sm:text-6xl xl:text-[4.5rem]">
             Stop using
             <br />

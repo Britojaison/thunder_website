@@ -93,7 +93,7 @@ export function Hero3DGrid({ onIntroSettled }: Hero3DGridProps) {
       0.1,
       100
     );
-    camera.position.set(0, 0, 14.5);
+    camera.position.set(0, 0, 11.5);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -114,9 +114,9 @@ export function Hero3DGrid({ onIntroSettled }: Hero3DGridProps) {
       return tex;
     });
 
-    const cardW = 1.18;
-    const cardH = 1.48;
-    const geometry = createRoundedCardGeometry(cardW, cardH, 0.08);
+    const cardW = 1.48;
+    const cardH = 1.85;
+    const geometry = createRoundedCardGeometry(cardW, cardH, 0.1);
     const materials = textures.map(
       (map) =>
         new THREE.MeshBasicMaterial({
@@ -125,16 +125,16 @@ export function Hero3DGrid({ onIntroSettled }: Hero3DGridProps) {
         })
     );
 
-    // Target tilted grid transform on the left 50%
+    // Target tilted grid transform on the left 50% (YXZ applies Z in-plane slant first, then X/Y perspective tilt)
     const isDesktop = window.innerWidth >= 1024;
     const gridGroup = new THREE.Group();
-    gridGroup.position.set(isDesktop ? -3.4 : 0, isDesktop ? 0.65 : 1.3, 0);
-    gridGroup.rotation.set(-0.68, 0.18, 0.36);
+    gridGroup.position.set(isDesktop ? -3.4 : 0, isDesktop ? 0.95 : 1.2, 0);
+    gridGroup.rotation.set(-0.84, 0.42, 0.48, "YXZ");
     gridGroup.updateMatrixWorld(true);
 
     const gridQuat = new THREE.Quaternion().setFromEuler(gridGroup.rotation);
-    const stepX = 1.32;
-    const stepY = 1.62;
+    const stepX = 1.65;
+    const stepY = 2.02;
 
     const cards: CardState[] = [];
     for (let row = 0; row < ROWS; row++) {
@@ -164,18 +164,6 @@ export function Hero3DGrid({ onIntroSettled }: Hero3DGridProps) {
       }
     }
 
-    // Pointer tilt & scroll state
-    let pointerX = 0;
-    let pointerY = 0;
-    let smoothPX = 0;
-    let smoothPY = 0;
-
-    const handlePointerMove = (e: MouseEvent) => {
-      pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
-      pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
-    };
-    window.addEventListener("mousemove", handlePointerMove, { passive: true });
-
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth;
@@ -190,7 +178,6 @@ export function Hero3DGrid({ onIntroSettled }: Hero3DGridProps) {
     const ringEuler = new THREE.Euler();
     const tempPos = new THREE.Vector3();
     const tempLocal = new THREE.Vector3();
-    const dynamicGroup = new THREE.Group();
     const startTime = performance.now();
     let settledNotified = false;
     let rafId = 0;
@@ -205,30 +192,16 @@ export function Hero3DGrid({ onIntroSettled }: Hero3DGridProps) {
       const elapsed = reducedMotion ? 10 : (performance.now() - startTime) / 1000;
 
       // Notify parent right as final rows land so right-half copy & clip activate
-      if (!settledNotified && elapsed >= 2.0) {
+      if (!settledNotified && elapsed >= 1.72) {
         settledNotified = true;
         onIntroSettled?.();
       }
-
-      // Smooth pointer damping
-      smoothPX += (pointerX - smoothPX) * 0.06;
-      smoothPY += (pointerY - smoothPY) * 0.06;
 
       // Scroll-driven opposite row offset
       const scrollRatio = Math.min(
         Math.max(window.scrollY / Math.max(window.innerHeight, 1), 0),
         1.2
       );
-
-      // Dynamic tilted grid matrix (with pointer tilt)
-      dynamicGroup.position.copy(gridGroup.position);
-      dynamicGroup.rotation.set(
-        -0.68 - smoothPY * 0.05,
-        0.18 + smoothPX * 0.06,
-        0.36
-      );
-      dynamicGroup.updateMatrixWorld(true);
-      const dynQuat = new THREE.Quaternion().setFromEuler(dynamicGroup.rotation);
 
       // Ring spin during 0.0s -> 1.1s
       const spinT = Math.min(elapsed / 1.05, 1);
@@ -241,8 +214,8 @@ export function Hero3DGrid({ onIntroSettled }: Hero3DGridProps) {
           (c.row % 2 === 0 ? -1 : 1) * scrollRatio * 2.2;
 
         tempLocal.set(c.gridLocalPos.x + rowShift, c.gridLocalPos.y, 0);
-        c.gridWorldPos.copy(tempLocal).applyMatrix4(dynamicGroup.matrixWorld);
-        c.gridWorldQuat.copy(dynQuat);
+        c.gridWorldPos.copy(tempLocal).applyMatrix4(gridGroup.matrixWorld);
+        c.gridWorldQuat.copy(gridQuat);
 
         if (elapsed <= c.delay) {
           // Sitting in the 3D hollow radial ring
@@ -287,7 +260,6 @@ export function Hero3DGrid({ onIntroSettled }: Hero3DGridProps) {
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener("mousemove", handlePointerMove);
       window.removeEventListener("resize", handleResize);
       geometry.dispose();
       materials.forEach((m) => m.dispose());
