@@ -23,8 +23,8 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 mx-auto w-full max-w-5xl px-4">
-      <nav className="glass-card flex h-14 items-center justify-between rounded-full px-5 shadow-[0_10px_32px_rgba(23,23,23,0.08)]">
+    <header className="fixed inset-x-0 top-4 z-50 px-4 lg:left-1/2 lg:right-0 lg:px-8">
+      <nav className="glass-card mx-auto flex h-14 max-w-2xl items-center justify-between rounded-full px-5 shadow-[0_10px_32px_rgba(23,23,23,0.08)]">
         <a href="#" className="flex items-center gap-2.5">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f4770b] text-[#171717]">
             <Zap className="h-4 w-4 fill-current" />
