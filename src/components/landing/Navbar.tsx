@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Zap } from "lucide-react";
 import { useLenis } from "@/components/providers/SmoothScrollProvider";
@@ -13,6 +14,16 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const { scrollTo } = useLenis();
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setVisible(window.scrollY > window.innerHeight * 0.65);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -23,7 +34,13 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 px-4 lg:left-1/2 lg:right-0 lg:px-8">
+    <header
+      className={`fixed inset-x-0 top-4 z-50 px-4 transition-all duration-300 lg:left-1/2 lg:right-0 lg:px-8 ${
+        visible
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none -translate-y-3 opacity-0"
+      }`}
+    >
       <nav className="glass-card mx-auto flex h-14 max-w-2xl items-center justify-between rounded-full px-5 shadow-[0_10px_32px_rgba(23,23,23,0.08)]">
         <a href="#" className="flex items-center gap-2.5">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f4770b] text-[#171717]">
