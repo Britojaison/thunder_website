@@ -119,7 +119,7 @@ export function HeroSection() {
 
         {/* Bottom giant Helvetica Now Display wordmark */}
         <div className="hero-stagger overflow-hidden">
-          <div className="text-[clamp(3.6rem,8.4vw,7.5rem)] leading-[0.82] font-bold tracking-[-0.055em] text-[#171717] select-none">
+          <div className="text-[clamp(4.4rem,10.8vw,10.5rem)] leading-[0.78] font-bold tracking-[-0.06em] text-[#171717] select-none">
             THUNDER
           </div>
         </div>
