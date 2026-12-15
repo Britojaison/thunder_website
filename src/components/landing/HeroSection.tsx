@@ -61,9 +61,8 @@ export function HeroSection() {
 
       {/* Right 50%: Swiss-editorial layout in Helvetica Now Display */}
       <div
-        className={`hero-right-panel relative z-10 flex flex-col justify-between bg-white px-7 pt-24 pb-6 sm:px-12 lg:px-14 lg:pt-28 lg:pb-8 ${
-          settled ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
+        className={`hero-right-panel relative z-10 flex flex-col justify-between bg-white px-7 pt-24 pb-6 sm:px-12 lg:px-14 lg:pt-28 lg:pb-8 ${settled ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
       >
         {/* Top Swiss metadata row */}
         <div className="hero-stagger grid grid-cols-2 gap-6 text-xs leading-snug font-medium tracking-[-0.01em] text-[#171717] sm:text-sm">
@@ -118,8 +117,8 @@ export function HeroSection() {
         </div>
 
         {/* Bottom giant Helvetica Now Display wordmark */}
-        <div className="hero-stagger overflow-hidden">
-          <div className="text-[clamp(3.4rem,9.3vw,8.6rem)] leading-[0.8] font-bold tracking-[-0.06em] text-[#171717] select-none">
+        <div className="hero-stagger pt-10">
+          <div className="origin-bottom scale-y-[1.42] text-[clamp(3.4rem,9.3vw,8.6rem)] leading-[0.8] font-bold tracking-[-0.06em] text-[#171717] select-none">
             THUNDER
           </div>
         </div>
