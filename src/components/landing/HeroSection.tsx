@@ -5,16 +5,18 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { useLenis } from "@/components/providers/SmoothScrollProvider";
 
 const HERO_KPIS = [
   { label: "INR & GST Native", value: "₹100Cr+" },
   { label: "Pipeline Stages", value: "8x" },
   { label: "Zero-AI Sheet Import", value: "10K ROWS" },
-  { label: "Print-Ready Decks", value: "A4 PDF" },
+  { label: "Historical Recall", value: "1-CLICK" },
 ];
 
 export function HeroSection() {
   const scopeRef = useRef<HTMLElement>(null);
+  const { scrollTo } = useLenis();
 
   useGSAP(
     () => {
@@ -44,35 +46,42 @@ export function HeroSection() {
       </div>
 
       <h1 className="hero-stagger font-display-anton max-w-4xl text-5xl leading-[0.95] tracking-wide text-[#171717] sm:text-7xl md:text-8xl">
-        RUN EVERY{" "}
-        <span className="text-[#f4770b]">CREATOR DEAL</span>{" "}
-        AT THUNDER SPEED
+        STOP USING EXCEL.{" "}
+        <span className="text-[#f4770b]">MIGRATE TO THUNDER</span>
       </h1>
 
       <p className="hero-stagger mt-6 max-w-2xl text-base text-[#52504c] sm:text-lg">
-        Multi-tenant campaigns, Kanban pipelines, Lakh/Crore normalization,
-        Meta Graph reel refresh, AI brief search, and client-safe A4 reports—all
-        in one workspace.
+        Work in the new age of creator ops. Add any influencer, run an 8-stage
+        pipeline, collaborate with teammates in real time, and keep every
+        historical quote and metric one click away.
       </p>
 
       <div className="hero-stagger mt-9 flex flex-wrap items-center justify-center gap-4">
         <motion.a
-          href="#features"
+          href="#migrate"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollTo("#migrate", { offset: -96 });
+          }}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
           className="btn-thunder-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm"
         >
-          Explore Platform
+          Migrate From Excel
           <ArrowRight className="h-4 w-4" />
         </motion.a>
 
         <motion.a
           href="#workflow"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollTo("#workflow", { offset: -96 });
+          }}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           className="glass-card rounded-full px-7 py-3.5 text-sm font-medium text-[#171717] transition-colors hover:border-[#f4770b]"
         >
-          View Architecture
+          See The New-Age Flow
         </motion.a>
       </div>
 

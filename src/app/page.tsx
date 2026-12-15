@@ -1,7 +1,11 @@
 import { ThunderCanvas } from "@/components/three/ThunderCanvas";
 import { Navbar } from "@/components/landing/Navbar";
 import { HeroSection } from "@/components/landing/HeroSection";
+import { ExcelToThunderSection } from "@/components/landing/ExcelToThunderSection";
+import { NewAgeFlowSection } from "@/components/landing/NewAgeFlowSection";
+import { ImpactSection } from "@/components/landing/ImpactSection";
 import { FeaturesSection } from "@/components/landing/FeaturesSection";
+import { CtaSection } from "@/components/landing/CtaSection";
 import { Footer } from "@/components/landing/Footer";
 
 export default function Home() {
@@ -11,7 +15,11 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
+        <ExcelToThunderSection />
+        <NewAgeFlowSection />
+        <ImpactSection />
         <FeaturesSection />
+        <CtaSection />
       </main>
       <Footer />
     </div>

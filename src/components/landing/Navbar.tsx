@@ -5,9 +5,10 @@ import { Zap } from "lucide-react";
 import { useLenis } from "@/components/providers/SmoothScrollProvider";
 
 const NAV_LINKS = [
-  { label: "Features", href: "#features" },
-  { label: "Workflow", href: "#workflow" },
-  { label: "Reports", href: "#reports" },
+  { label: "Migrate", href: "#migrate" },
+  { label: "Flow", href: "#workflow" },
+  { label: "Impact", href: "#impact" },
+  { label: "Modules", href: "#features" },
 ];
 
 export function Navbar() {
