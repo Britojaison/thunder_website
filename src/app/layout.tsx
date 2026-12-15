@@ -43,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${spaceGrotesk.variable} ${bebasNeue.variable} ${anton.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#e8ded4] text-[#171717] selection:bg-[#f4770b]/25 selection:text-[#171717]">
+      <body className="min-h-full flex flex-col bg-white text-[#171717] selection:bg-[#f4770b]/25 selection:text-[#171717]">
         <MotionProvider>
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
         </MotionProvider>

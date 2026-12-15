@@ -238,7 +238,7 @@ export function NewAgeFlowSection() {
                 {activeStep.previewRows.map((row) => (
                   <div
                     key={row.left + row.middle}
-                    className="flex flex-col justify-between gap-2 rounded-xl border border-[#171717]/8 bg-[#e8ded4]/55 px-4 py-3 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-2 rounded-xl border border-[#171717]/8 bg-[#f5f5f5]/80 px-4 py-3 sm:flex-row sm:items-center"
                   >
                     <div>
                       <div className="text-xs font-semibold text-[#171717]">

@@ -10,7 +10,7 @@ import { Footer } from "@/components/landing/Footer";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#e8ded4] text-[#171717]">
+    <div className="relative min-h-screen overflow-x-hidden bg-white text-[#171717]">
       <ThunderCanvas />
       <Navbar />
       <main>

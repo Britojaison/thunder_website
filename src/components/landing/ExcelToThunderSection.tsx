@@ -105,7 +105,7 @@ export function ExcelToThunderSection() {
             {/* Old Excel Way */}
             <div className="glass-card relative overflow-hidden rounded-3xl p-7">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#171717]/15 bg-[#dfd3c7]/70 px-3 py-1 font-mono text-xs text-[#52504c]">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#171717]/15 bg-[#f5f5f5] px-3 py-1 font-mono text-xs text-[#52504c]">
                   <FileSpreadsheet className="h-3.5 w-3.5" />
                   Campaign_Final_v14.xlsx
                 </span>
