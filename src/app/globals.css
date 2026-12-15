@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #e8ded4;
+  --bg-elevated: #dfd3c7;
+  --ink-primary: #171717;
+  --ink-muted: #52504c;
+  --ink-subtle: #78746e;
+  --thunder-primary: #f4770b;
+  --thunder-glow: #ff8c24;
+  --thunder-amber: #d96304;
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-border: rgba(23, 23, 23, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --color-thunder-primary: var(--thunder-primary);
+  --color-thunder-glow: var(--thunder-glow);
+  --color-thunder-amber: var(--thunder-amber);
+  --font-sans: var(--font-space-grotesk), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-kpi: var(--font-bebas-neue), Impact, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "SFMono-Regular", Consolas, monospace;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  scroll-behavior: auto; /* Controlled by Lenis */
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Light editorial glassmorphism surfaces */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--glass-border);
+}
+
+/* Primary Thunder CTA */
+.btn-thunder-primary {
+  background: linear-gradient(135deg, #f4770b 0%, #ff8c24 100%);
+  color: #171717;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(244, 119, 11, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-thunder-primary:hover {
+  box-shadow: 0 12px 32px rgba(244, 119, 11, 0.4);
+  filter: brightness(1.04);
+}
+
+.kpi-number {
+  font-family: var(--font-kpi);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.font-display-anton {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e8ded4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(23, 23, 23, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 119, 11, 0.65);
+}
