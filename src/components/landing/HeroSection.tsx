@@ -61,8 +61,9 @@ export function HeroSection() {
 
       {/* Right 50%: Swiss-editorial layout in Helvetica Now Display */}
       <div
-        className={`hero-right-panel relative z-10 flex flex-col justify-between bg-white px-7 pt-24 pb-6 sm:px-12 lg:px-14 lg:pt-28 lg:pb-8 ${settled ? "opacity-100" : "pointer-events-none opacity-0"
-          }`}
+        className={`hero-right-panel relative z-10 flex flex-col justify-between bg-white px-7 pt-24 pb-6 sm:px-12 lg:px-14 lg:pt-28 lg:pb-8 ${
+          settled ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
       >
         {/* Top Swiss metadata row */}
         <div className="hero-stagger grid grid-cols-2 gap-6 text-xs leading-snug font-medium tracking-[-0.01em] text-[#171717] sm:text-sm">
