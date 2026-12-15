@@ -72,11 +72,21 @@ function easeInOutExpo(t: number): number {
 }
 
 interface Hero3DGridProps {
+  active: boolean;
   onIntroSettled?: () => void;
 }
 
-export function Hero3DGrid({ onIntroSettled }: Hero3DGridProps) {
+export function Hero3DGrid({ active, onIntroSettled }: Hero3DGridProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(active);
+  const startTimeRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    activeRef.current = active;
+    if (active && startTimeRef.current === null) {
+      startTimeRef.current = performance.now();
+    }
+  }, [active]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -178,28 +188,33 @@ export function Hero3DGrid({ onIntroSettled }: Hero3DGridProps) {
     const ringEuler = new THREE.Euler();
     const tempPos = new THREE.Vector3();
     const tempLocal = new THREE.Vector3();
-    const startTime = performance.now();
     let settledNotified = false;
     let rafId = 0;
 
-    if (reducedMotion) {
+    if (reducedMotion && activeRef.current) {
       settledNotified = true;
       onIntroSettled?.();
     }
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
-      const elapsed = reducedMotion ? 10 : (performance.now() - startTime) / 1000;
+      const isStarted = activeRef.current && startTimeRef.current !== null;
+      const elapsed = reducedMotion
+        ? 10
+        : isStarted
+          ? (performance.now() - startTimeRef.current!) / 1000
+          : 0;
 
       // Notify parent right as final rows land so right-half copy & clip activate
-      if (!settledNotified && elapsed >= 1.72) {
+      if (!settledNotified && (reducedMotion || elapsed >= 1.72)) {
         settledNotified = true;
         onIntroSettled?.();
       }
 
-      // Scroll-driven opposite row offset
+      // Scroll-driven opposite row offset relative to this section leaving the viewport
+      const rect = container.getBoundingClientRect();
       const scrollRatio = Math.min(
-        Math.max(window.scrollY / Math.max(window.innerHeight, 1), 0),
+        Math.max(-rect.top / Math.max(rect.height, 1), 0),
         1.2
       );
 

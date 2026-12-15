@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { motion } from "framer-motion";
@@ -11,7 +11,26 @@ import { Hero3DGrid } from "@/components/landing/Hero3DGrid";
 export function HeroSection() {
   const scopeRef = useRef<HTMLElement>(null);
   const { scrollTo } = useLenis();
+  const [inView, setInView] = useState(false);
   const [settled, setSettled] = useState(false);
+
+  useEffect(() => {
+    const el = scopeRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handleSettled = useCallback(() => {
     setSettled(true);
@@ -50,11 +69,12 @@ export function HeroSection() {
 
   return (
     <section
+      id="showcase"
       ref={scopeRef}
       className="relative z-10 grid min-h-[100dvh] w-full grid-cols-1 overflow-hidden bg-white lg:grid-cols-2"
     >
       {/* Full-hero Three.js 3D Radial Ring -> Row-by-Row Tilted Grid */}
-      <Hero3DGrid onIntroSettled={handleSettled} />
+      <Hero3DGrid active={inView} onIntroSettled={handleSettled} />
 
       {/* Left 50% spacer */}
       <div className="h-[46dvh] min-h-[340px] w-full lg:h-auto lg:min-h-[100dvh]" />

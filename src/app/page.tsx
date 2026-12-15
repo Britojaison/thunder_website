@@ -1,5 +1,6 @@
 import { ThunderCanvas } from "@/components/three/ThunderCanvas";
 import { Navbar } from "@/components/landing/Navbar";
+import { DummyHeroSection } from "@/components/landing/DummyHeroSection";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { ExcelToThunderSection } from "@/components/landing/ExcelToThunderSection";
 import { NewAgeFlowSection } from "@/components/landing/NewAgeFlowSection";
@@ -14,6 +15,7 @@ export default function Home() {
       <ThunderCanvas />
       <Navbar />
       <main>
+        <DummyHeroSection />
         <HeroSection />
         <ExcelToThunderSection />
         <NewAgeFlowSection />
