@@ -115,7 +115,7 @@ export function Hero3DGrid({ onIntroSettled }: Hero3DGridProps) {
     });
 
     const cardW = 1.48;
-    const cardH = 1.85;
+    const cardH = 2.12;
     const geometry = createRoundedCardGeometry(cardW, cardH, 0.1);
     const materials = textures.map(
       (map) =>
@@ -134,7 +134,7 @@ export function Hero3DGrid({ onIntroSettled }: Hero3DGridProps) {
 
     const gridQuat = new THREE.Quaternion().setFromEuler(gridGroup.rotation);
     const stepX = 1.65;
-    const stepY = 2.02;
+    const stepY = 2.28;
 
     const cards: CardState[] = [];
     for (let row = 0; row < ROWS; row++) {
